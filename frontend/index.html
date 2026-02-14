@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-Commerce Microservices</title>
+</head>
+<body>
+  <h1>🛒 E-Commerce Dashboard</h1>
+  <button onclick="loadProducts()">Load Products</button>
+  <button onclick="loadUsers()">Load Users</button>
+  <button onclick="loadOrders()">Load Orders</button>
+
+  <pre id="output"></pre>
+
+<script>
+async function loadProducts() {
+  const res = await fetch('http://localhost:5001/products');
+  document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+}
+async function loadUsers() {
+  const res = await fetch('http://localhost:5002/users');
+  document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+}
+async function loadOrders() {
+  const res = await fetch('http://localhost:5003/orders');
+  document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+}
+</script>
+</body>
+</html>
